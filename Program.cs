@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace ConsoleApp1
 {
@@ -10,62 +6,68 @@ namespace ConsoleApp1
     {
         static void Main(string[] args)
         {
-            // BT OPP
-            Person person1 = new Person("Nam",175,67,true );
-            Console.WriteLine(person1.Name + "\t" + person1.ChieuCao + "\t" + person1.weight + "\t"+ person1.isMale);
+            Console.WriteLine("=== BAI TAP LTUDBIM - Nguyen Quoc An (0297668) ===\n");
 
-            // Mang class
-            Person[] people = new Person[5];
-            people[0] = new Person("Nam",175,55,true );
-            people[1] = new Person("Linh", 160, 55, false);
-            people[2] = new Person("Son", 145, 55, true); 
-            people[3] = new Person("Tra", 168, 55, false);
-            people[4] = new Person("Dao", 165, 55, true);
-           Console.WriteLine("Ho ten\tChieu Cao\tCan nang\tGioi tinh");
-            for (int i = 0; i <= 4; i++)
+            // 1. Lop Person
+            Console.WriteLine("--- 1. Thong tin mot nguoi ---");
+            PrintHeader();
+            Person person = new Person("Quoc An", 172, 63, true);
+            Console.WriteLine(person);
+
+            // 2. Mang doi tuong Person
+            Console.WriteLine("\n--- 2. Danh sach 5 nguoi ---");
+            PrintHeader();
+            Person[] people =
             {
-                Console.WriteLine(people[i].Name + "\t" + people[i].ChieuCao + "\t"+ "\t" + people[i].weight + "\t"+"\t" + people[i].isMale);
-                Console.ReadLine();
+                new Person("Quoc An", 172, 63, true),
+                new Person("Minh Tri", 168, 58, true),
+                new Person("Hoang Linh", 158, 50, false),
+                new Person("Gia Bao", 176, 70, true),
+                new Person("My Duyen", 162, 52, false)
+            };
+            foreach (Person p in people)
+            {
+                Console.WriteLine(p);
             }
 
-            //
-            character character1= new character();
-            character1.Health = 200;
-            Console.WriteLine(character1.Health.ToString());
+            // 3. Property Health co kiem tra gia tri
+            Console.WriteLine("\n--- 3. Character (MaxHealth = 100) ---");
+            Character hero = new Character(100);
+            Console.WriteLine("Ban dau: " + hero.Health);
+            hero.Health = 200;
+            Console.WriteLine("Sau khi gan 200: " + hero.Health);
+            hero.Health = -15;
+            Console.WriteLine("Sau khi gan -15: " + hero.Health);
+            hero.Health = 75;
+            Console.WriteLine("Sau khi gan 75: " + hero.Health);
 
+            // 4. Tim so nho nhat trong 3 so
+            Console.WriteLine("\n--- 4. Tim so nho nhat trong 3 so ---");
+            int a = ReadInt("Nhap a: ");
+            int b = ReadInt("Nhap b: ");
+            int c = ReadInt("Nhap c: ");
+            int min = Math.Min(a, Math.Min(b, c));
+            Console.WriteLine("So nho nhat: " + min);
+        }
 
+        static void PrintHeader()
+        {
+            Console.WriteLine(string.Format("{0,-12}{1,-12}{2,-12}{3,-10}",
+                "Ho ten", "Chieu cao", "Can nang", "Gioi tinh"));
+        }
 
-
-            // 
-            Console.Write(" Nhap vao so a:");
-            int a= Convert.ToInt32(Console.ReadLine());
-            Console.Write(" Nhap vao so b:");
-            int b = Convert.ToInt32(Console.ReadLine());
-            Console.Write(" Nhap vao so c:");
-            int c = Convert.ToInt32(Console.ReadLine());
-            if (a > b)
+        static int ReadInt(string prompt)
+        {
+            while (true)
             {
-                if (c > b)
+                Console.Write(prompt);
+                int value;
+                if (int.TryParse(Console.ReadLine(), out value))
                 {
-                    Console.Write("Min:" + (b));
+                    return value;
                 }
-                if (c < b)
-                {
-                    Console.Write("Min:" + (c));
-                }
+                Console.WriteLine("Vui long nhap mot so nguyen.");
             }
-            else
-            {
-                if (c > a)
-                {
-                    Console.Write("Min:" + (a));
-                }
-                if (c < a)
-                {
-                    Console.Write("Min:" + (c));
-                }
-            }
-            Console.ReadLine();
         }
     }
 }

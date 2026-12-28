@@ -1,28 +1,48 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace ConsoleApp1
 {
-    public class character
+    public class Character
     {
         private int _health;
-        public int Maxhealth {  get; set; }
-        public int Health
+        private int _maxHealth;
+
+        public int MaxHealth
         {
-            get => _health; 
+            get { return _maxHealth; }
             set
             {
-                if (value < 0) _health = 0;
-                else if (value> Maxhealth)
-                {
-                    _health = Maxhealth;
-                    Console.WriteLine("Gia tri" + value);
-                }
-                else _health = value;
+                _maxHealth = value > 0 ? value : 1;
+                if (_health > _maxHealth) _health = _maxHealth;
             }
+        }
+
+        public int Health
+        {
+            get { return _health; }
+            set
+            {
+                if (value < 0)
+                {
+                    _health = 0;
+                    Console.WriteLine("Health khong the am, da gan ve 0.");
+                }
+                else if (value > MaxHealth)
+                {
+                    _health = MaxHealth;
+                    Console.WriteLine("Health vuot qua MaxHealth (" + MaxHealth + "), da gan ve MaxHealth.");
+                }
+                else
+                {
+                    _health = value;
+                }
+            }
+        }
+
+        public Character(int maxHealth)
+        {
+            MaxHealth = maxHealth;
+            _health = MaxHealth;
         }
     }
 }

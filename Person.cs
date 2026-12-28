@@ -1,23 +1,26 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace ConsoleApp1
 {
     public class Person
     {
-        public string Name;
-        public int ChieuCao;
-        public int weight;
-        public bool isMale;
-        public Person ( string Name, int ChieuCao, int weight,bool isMale )
+        public string Name { get; set; }
+        public int Height { get; set; }
+        public int Weight { get; set; }
+        public bool IsMale { get; set; }
+
+        public Person(string name, int height, int weight, bool isMale)
         {
-            this.Name = Name;
-            this.ChieuCao = ChieuCao;
-            this.weight = weight;   
-            this.isMale = isMale;
+            Name = name;
+            Height = height > 0 ? height : 0;
+            Weight = weight > 0 ? weight : 0;
+            IsMale = isMale;
+        }
+
+        public override string ToString()
+        {
+            return string.Format("{0,-12}{1,-12}{2,-12}{3,-10}",
+                Name, Height, Weight, IsMale ? "Nam" : "Nu");
         }
     }
 }
